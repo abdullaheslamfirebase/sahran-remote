@@ -5,6 +5,7 @@ const msg=$('msg');function say(t,ms){msg.textContent=t||'';msg.hidden=!t;clearT
 const buzz=n=>vib&&navigator.vibrate&&navigator.vibrate(n||8);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x=='class'?e.className=a[x]:x.startsWith('on')?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
 const B=(t,f,c='')=>el('button',{type:'button',class:c,onclick:f},...[].concat(t));
+let font=null;useFonts(b=>post('/font',b)).then(f=>font=f);
 // ---------- الاتصال المباشر ----------
 let dev=store.shDev;if(!dev){dev=rnd(18);keep('shDev',dev)}
 let pc=null,rpc=null,meet=null,calls=new Map,ci=0,up=false,tries=0,lastIn=0,netT=0;
@@ -14,7 +15,7 @@ const post=(p,b)=>api(p,JSON.stringify(b));
 function drop(){up=false;sentView='';part=null;if(meet){meet.close();meet=null}if(pc){pc.onconnectionstatechange=null;pc.close();pc=null}rpc=null;calls.forEach(f=>f({s:0}));calls.clear();keys.reset()}
 function forget(t){key='';try{delete store.shKey}catch(e){}boot();$('perr').textContent=t}
 async function connect(me){while(me==run){if(document.hidden){await zz(300);continue}if(up&&Date.now()-lastIn<7000){await zz(400);continue}
- drop();if(tries>0||!D)say(tries?'بحاول أوصل للاب تاني...':'بتصل باللاب...');const why=await attempt(me);if(me!=run)return;if(!why){tries=0;say('');info();continue}
+ drop();if(tries>0||!D)say(tries?'بحاول أوصل للاب تاني...':'بتصل باللاب...');const why=await attempt(me);if(me!=run)return;if(!why){tries=0;say('');info();setTimeout(()=>font&&font(),1500);continue}
  drop();tries++;if(why!='x')say(why);await zz(Math.min(6000,800*tries))}}
 const BLOCK='الشبكة دي منعت الاتصال المباشر باللاب. جرّب شبكة تانية (واي فاي بدل الداتا، أو العكس).';
 async function attempt(me){const box=await Box.make(key),id=rnd(12);let sent=false,ans=false,res;const done=new Promise(r=>res=r);if(me!=run)return'x';
