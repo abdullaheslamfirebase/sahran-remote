@@ -1,133 +1,61 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>سهران</title><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#141939"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>سهران</title><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0b0e26"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 @font-face{font-family:Alx;src:url(a-ar.woff2) format("woff2");font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Alx;src:url(a-la.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
-:root{--night:#141939;--deep:#0b0e26;--line:#313a74;--moon:#f6d27a;--soft:#aab2dc}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:#fff;font:15px/1.5 Alx,system-ui,"Segoe UI",Tahoma,sans-serif;overscroll-behavior:none}
-button,input,select{font:inherit;color:inherit}
-button{background:#1d2350;border:1px solid var(--line);border-radius:10px;min-height:46px;padding:6px 12px;touch-action:manipulation}
-button:active{background:#3a4570}button.on,button.go{background:var(--moon);color:#20242f;border-color:var(--moon)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
-[hidden]{display:none!important}
-#pair{height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;max-width:420px;margin:auto}
-#pair h1{margin:0;font-size:28px}#pair p{margin:0;color:var(--soft)}
-#pin{direction:ltr;text-align:center;font-size:16px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%}
-#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#stage{flex:1;min-height:0;position:relative;background:var(--deep);touch-action:none;user-select:none;-webkit-user-select:none}
-canvas{position:absolute;inset:0;width:100%;height:100%}
-#msg{position:absolute;inset:auto 16px 16px;background:#000c;border-radius:10px;padding:10px 14px;text-align:center;pointer-events:none}
-#panel{border-top:1px solid var(--line);padding:10px;max-height:44vh;overflow:auto}#side{flex:none}#k1{display:grid;grid-template-columns:repeat(4,1fr)}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.row>*{flex:1 1 auto}
-.t{margin:2px 0 8px;color:var(--soft)}.t b{color:var(--moon);font-size:20px}
-#txt,#q{flex:1 1 180px;min-width:0;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-nav{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}nav button{flex:1;padding:5px 2px;font-size:13px;line-height:1.45}
-@media(orientation:landscape){#k1{grid-template-columns:repeat(4,1fr)}#app{flex-direction:row}#side{width:300px;display:flex;flex-direction:column;min-height:0}#side.min{width:92px}#panel{max-height:none;flex:1;border-top:0}nav{flex-wrap:wrap;margin-top:auto}#side.min nav{flex-direction:column;flex-wrap:nowrap}#side.min nav button{flex:0 0 auto}}
+@font-face{font-family:Msr;src:url(m-ar.woff2) format("woff2");font-weight:400 700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Msr;src:url(m-la.woff2) format("woff2");font-weight:400 700;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#0b0e26;--wall:#141939;--wall2:#1d2350;--line:#313a74;--moon:#f6d27a;--star:#e9ecf8;--soft:#aab2dc;--dawn:#e58a6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--star);font:15px/1.55 Alx,system-ui,Tahoma,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}button{border:0;background:var(--wall2);border-radius:14px;min-height:46px;padding:6px 16px;touch-action:manipulation;transition:transform .08s}button:active{transform:scale(.96);background:#2b3373}
+.go,button.on{background:var(--moon);color:#171b3a;font-weight:600}.go:active{background:#ffe29a}.no{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
+#pair{height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;max-width:440px;margin:auto}#pair img{width:104px;border-radius:26px}#pair h1{font:600 44px/1.1 Msr;margin:6px 0 0}#pair p{margin:0;color:var(--soft)}
+.in{flex:1 1 150px;min-width:0;background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:46px;user-select:text;-webkit-user-select:text}
+#app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+main{flex:1;min-height:0;position:relative}main>section{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch}
+#nav{display:flex;background:var(--ink);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px}#nav button{flex:1;background:none;padding:4px 0;font-size:12px;line-height:1.4;color:var(--soft);border-radius:16px;font-weight:400}#nav i{display:block;font-style:normal;font-size:20px;line-height:1.3}#nav button.on{background:var(--wall2);color:#fff}
+#msg{position:absolute;z-index:6;top:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:88%;background:#fff;color:#171b3a;border-radius:16px;padding:8px 18px;text-align:center;font-weight:500;box-shadow:0 8px 30px #0008;pointer-events:none}
+/* السهر */
+#home{display:flex;flex-direction:column;background:var(--wall)}#sky{position:relative;flex:1 0 270px;min-height:270px}#sky canvas{position:absolute;inset:0;width:100%;height:100%}
+#say{position:absolute;inset:auto 14px 24%;text-align:center;text-shadow:0 2px 22px #0b0e26bb;pointer-events:none}#big{font:600 64px/1.12 Msr;font-variant-numeric:tabular-nums}#big.w{font-size:40px}#sub{font-size:15.5px}
+#desk{padding:0 16px 18px;position:relative}#ask{display:flex;gap:8px;background:#fff;color:#171b3a;border-radius:20px;padding:6px;margin:-28px 0 0;box-shadow:0 12px 34px #06081c99;position:relative}#ask input{flex:1;min-width:0;border:0;outline:0;background:none;padding:6px 12px;font-size:16px;user-select:text;-webkit-user-select:text}#ask input::placeholder{color:#7a80a4}#ask button{background:#171b3a;color:#fff}
+#hint{min-height:24px;margin:8px 4px;color:var(--moon)}#hint.bad{color:var(--soft)}
+.h{font:600 18px/1.2 Msr;margin:14px 2px 8px}.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 auto;white-space:nowrap;padding:6px 14px}
+#acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#acts button{padding:8px 2px;font-size:13px;line-height:1.5}#acts i{display:block;font-style:normal;font-size:20px;line-height:1.3}
+#st{color:var(--soft);font-size:13.5px;margin:16px 2px 0;display:flex;flex-wrap:wrap;gap:4px 16px}#st b{color:#fff;font-weight:500}
+/* الشاشة */
+#screen{display:flex;flex-direction:column;overflow:hidden!important;background:#060818}#stage{flex:1;min-height:0;position:relative;touch-action:none}#cv{position:absolute;inset:0;width:100%;height:100%}
+#dock{display:flex;gap:6px;padding:6px 8px;overflow-x:auto;background:var(--ink);scrollbar-width:none}#dock button{flex:none;min-height:40px;padding:4px 13px;font-size:13.5px;border-radius:12px}
+#type{display:flex;gap:6px;padding:0 8px 6px;background:var(--ink)}
+#lap{background:linear-gradient(#2a2d3d,#1b1d2a);padding:7px 5px 8px;touch-action:none;border-top:1px solid #454963}
+#kb{position:relative;display:flex;flex-direction:column;gap:4px;touch-action:none}.kr{display:flex;gap:3px;height:41px}.kr:first-child{height:28px}
+.k{flex:1 1 0;min-width:0;background:linear-gradient(#171926,#10121c);border-radius:6px;box-shadow:0 1.5px 0 #05060b,inset 0 1px 0 #ffffff14;position:relative;color:#f2f4ff;overflow:hidden}.k b{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;font-size:17px;line-height:1}.k i{position:absolute;right:3px;bottom:2px;font-style:normal;font-size:8.5px;line-height:1;color:#8e96c4}
+.k.fn b{font-size:10.5px;color:#c5cbea}.kr:first-child .k b{font-size:7.6px}.k.dn{background:#3b4378;box-shadow:none;transform:translateY(1px)}.k.on{background:var(--moon)}.k.on b,.k.on i{color:#171b3a}.kh{flex:1 1 0;display:flex;flex-direction:column;gap:2px;min-width:0}.kh .k{flex:1}.kh .k b{font-size:8px}
+.ktip{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#171b3a;border-radius:12px;min-width:46px;height:52px;display:grid;place-items:center;font-size:27px;font-weight:600;pointer-events:none;box-shadow:0 6px 20px #000a;z-index:5}
+#pad{height:clamp(120px,21dvh,230px);margin:9px 13% 0;background:#232636;border-radius:12px;box-shadow:inset 0 0 0 1px #4a4f6b;position:relative;touch-action:none}#pad::after{content:"";position:absolute;bottom:0;left:50%;height:22px;width:1px;background:#4a4f6b}
+/* البرامج والمزيد */
+.pg{padding:20px 16px 24px;background:var(--wall)}.pg h1{font:600 32px/1.2 Msr;margin:0 0 12px}.pg p{color:var(--soft);margin:4px 0 12px}
+#ap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}#ap button{padding:12px 6px;font-size:12.5px;line-height:1.4;min-height:92px;border-radius:18px;overflow:hidden}#ap i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 7px;border-radius:12px;font:600 21px Msr;color:#fff}#ap span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--wall2)}.li span{flex:1;min-width:0}.li small{display:block;color:var(--soft);font-size:12.5px}.li button{flex:none;min-height:42px}
+dialog{background:var(--wall);color:var(--star);border:1px solid var(--line);border-radius:26px;padding:20px;width:92vw;max-width:480px;max-height:82dvh}dialog::backdrop{background:#0b0e26c4}dialog h2{font:600 24px Msr;margin:0 0 4px}dialog p{color:var(--soft);margin:0 0 8px;font-size:13.5px}#pl{max-height:52dvh;overflow:auto;margin-bottom:12px}#pl .li{flex-wrap:wrap}#pl .li span{flex:1 0 100%}#pl .li button{flex:1}
+@media(orientation:landscape) and (max-height:560px){#app{flex-direction:row}#nav{flex-direction:column;width:64px;padding:6px 4px;order:2;justify-content:center}#nav button{flex:none;padding:5px 0}#home{flex-direction:row}#sky{flex:1 1 50%;min-height:0}#desk{flex:1 1 50%;overflow:auto;padding-top:38px}#big{font-size:52px}
+#screen{flex-direction:row}#dock{flex-direction:column;overflow:hidden auto;order:2;width:70px;padding:6px 4px}#dock button{padding:4px 2px;font-size:11.5px;min-height:36px}#lap{position:absolute;inset:auto 0 0 70px;background:#14162199;border:0;padding:5px}#pad{display:none}.kr{height:33px}.kr:first-child{height:22px}.k{background:#10121cd9}#type{position:absolute;inset:0 0 auto 70px;padding:6px}#ap{grid-template-columns:repeat(6,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<form id="pair" hidden><h1>سهران</h1><p>على اللاب: افتح سهران، ادخل «الموبايل»، ودوس «اربط موبايل». صوّر الـQR بكاميرا الموبايل، والصفحة دي هتتربط لوحدها.</p>
-<p>لو نسخت اللينك بدل التصوير، الزقه هنا:</p><input id="pin" autocomplete="off" aria-label="لينك الربط"><button class="go">اربط</button><p id="perr" role="alert"></p></form>
-<div id="app" hidden><div id="stage"><canvas id="cv"></canvas><div id="msg">بتصل باللاب...</div></div>
-<div id="side" class="min"><div id="panel" hidden>
-<section data-p="keys"><div class="row"><input id="txt" placeholder="اكتب هنا، عربي أو إنجليزي" autocomplete="off" enterkeyhint="send"><button class="go" id="send">إرسال</button></div>
-<div class="row" id="k1"></div><div class="row" id="k2"></div><div class="row"><button id="clip">هات النص المنسوخ من اللاب</button></div></section>
-<section data-p="sah"><p class="t" id="st"></p><form class="row" id="ask"><input id="q" class="in" autocomplete="off" placeholder="ساعتين ونص وبعدها نام" aria-label="قول لسهران" enterkeyhint="send"><button class="go" id="goq">نفّذ</button></form><p class="t" id="hint" hidden></p><div class="row" id="s1"></div><div class="row" id="s2"></div><div class="row" id="s3"></div></section>
-<section data-p="apps"><div class="row" id="md"></div><p class="t">اللي على الديسكتوب:</p><div class="row" id="ap"></div></section>
-<section data-p="help"><p class="t">لمسة = كليك. لمستين = دبل كليك.<br>لمسة طويلة وسيب = كليك يمين. لمسة طويلة واسحب = سحب.<br>اسحب بصباع = سكرول. صباعين = تكبير وتحريك.<br>وضع «ماوس»: حرّك المؤشر بصباعك زي التاتش باد، والمس للكليك.</p><div class="row"><button id="scr">الشاشة التانية</button><button id="fs">ملء الشاشة</button><button id="fit">الشاشة كاملة</button><button id="ql">توفير النت: مقفول</button><button id="un">افصل الموبايل ده</button></div></section>
-</div><nav><button data-o="keys">⌨️<br>كيبورد</button><button data-o="sah">🌙<br>سهران</button><button data-o="apps">🚀<br>برامج</button><button id="mode">👆<br>لمس</button><button data-o="help">❔<br>مساعدة</button></nav></div></div>
-<script src="net.js"></script><script src="smart.js"></script><script>
-const $=i=>document.getElementById(i);let store={};try{store=localStorage}catch(e){}
-let key=store.shKey||'',q=[],busy=false,scr=-1,screens=1,W=0,H=0,cur=[-1,-1],img=null,rect=null,v={s:0,x:0,y:0},fit=true,mouse=false,low=false,run=0;
-const cv=$('cv'),g=cv.getContext('2d'),stage=$('stage'),msg=$('msg');
-function say(t,ms){msg.textContent=t||'';msg.hidden=!t;clearTimeout(say.h);if(ms)say.h=setTimeout(()=>msg.hidden=true,ms)}
-// الاتصال المباشر
-let dev=store.shDev;if(!dev){dev=rnd(18);try{store.shDev=dev}catch(e){}}
-let pc=null,rpc=null,meet=null,calls=new Map,ci=0,up=false,tries=0,part=null,lastIn=0;
-const phoneName=()=>{const m=navigator.userAgent.match(/Android[^;]*;\s*([^;)]+)/);return m?m[1].replace(/ Build.*/,'').trim():/iPhone/.test(navigator.userAgent)?'iPhone':/iPad/.test(navigator.userAgent)?'iPad':'موبايل'};
-function api(p,b){return new Promise((ok,no)=>{if(!up)return no(Error('off'));const i=++ci,t=setTimeout(()=>{calls.delete(i);no(Error('timeout'))},12000);calls.set(i,m=>{clearTimeout(t);m.s==200?ok(JSON.parse(m.b)):no(Error(m.s))});rpc.send(JSON.stringify({i,p,b}))})}
-const post=(p,b)=>api(p,JSON.stringify(b));
-function drop(){up=false;viewSent='';part=null;if(meet){meet.close();meet=null}if(pc){pc.onconnectionstatechange=null;pc.close();pc=null}rpc=null;calls.forEach(f=>f({s:0}));calls.clear()}
-function forget(t){key='';try{delete store.shKey}catch(e){}boot();$('perr').textContent=t}
-async function connect(me){while(me==run){if(document.hidden){await zz(400);continue}if(up&&Date.now()-lastIn<12000){await zz(1000);continue}
- drop();say(tries?'بحاول أوصل للاب تاني...':'بتصل باللاب...');const why=await attempt(me);if(me!=run)return;if(!why){tries=0;say('');info();continue}
- drop();tries++;say(why);await zz(Math.min(8000,1500*tries))}}
-const zz=ms=>new Promise(r=>setTimeout(r,ms));
-async function attempt(me){const box=await Box.make(key),id=rnd(12);let sent=false,ans=false,res;const done=new Promise(r=>res=r);
- const p=pc=new RTCPeerConnection({iceServers:STUN});const c=p.createDataChannel('rpc'),im=p.createDataChannel('img');im.binaryType='arraybuffer';
- c.onopen=()=>{rpc=c;up=true;lastIn=Date.now();sendView();res('')};c.onclose=()=>{if(pc==p)up=false};
- c.onmessage=e=>{lastIn=Date.now();const m=JSON.parse(e.data);if(m.i&&calls.has(m.i)){const f=calls.get(m.i);calls.delete(m.i);f(m)}};im.onmessage=e=>{lastIn=Date.now();onimg(e.data,p)};
- p.onconnectionstatechange=()=>{if(p.connectionState=='failed'){up=false;res('الشبكة دي منعت الاتصال المباشر باللاب. جرّب شبكة تانية (واي فاي بدل الداتا، أو العكس).')}};
- await p.setLocalDescription(await p.createOffer());await gathered(p,2500);if(me!=run)return'x';
- const msgb=await box.seal({t:'offer',id,dev,name:phoneName(),sdp:p.localDescription.sdp},'l');
- meet=new Meet(async(t,b)=>{const m=await box.open(b,'p');if(!m||m.id!=id||ans)return;ans=true;if(m.t=='no'){forget('الربط ده مش صالح. اعمل QR جديد من اللاب.');res('x');return}try{await p.setRemoteDescription({type:'answer',sdp:m.sdp})}catch(e){res('حصلت مشكلة في الاتصال.')}});
- meet.listen(box.topic+'/p');meet.onlink=()=>setTimeout(()=>{if(!ans&&meet)sent=meet.say(box.topic+'/l',msgb)>0||sent},150);
- setTimeout(()=>{if(!ans)res(sent?'اللاب مش بيرد. ممكن يكون نايم أو مطفي أو مفيهوش نت، أو سهران مقفول.':'مش قادر أوصل للنت من الموبايل.')},14000);
- setTimeout(()=>res('الشبكة دي منعت الاتصال المباشر باللاب. جرّب شبكة تانية (واي فاي بدل الداتا، أو العكس).'),30000);
- const r=await done;if(!r&&meet){meet.close();meet=null}return r}
-setInterval(()=>{if(up&&rpc.readyState=='open')rpc.send('{"ping":1}')},4000);
-function boot(){run++;drop();$('pair').hidden=!!key;$('app').hidden=!key;if(key){size();connect(run)}}
-function take(s){const m=s.match(/(?:#|^)([\w-]{43})$/);if(!m)return false;key=m[1];try{store.shKey=key}catch(e){}return true}
-$('pair').onsubmit=e=>{e.preventDefault();$('perr').textContent='';if(take($('pin').value.trim()))boot();else $('perr').textContent='اللينك ده مش كامل. انسخه تاني من صفحة الـQR على اللاب.'};
-// الشاشة
-let dpr=1,cw=1,ch=1;
-function size(){dpr=Math.min(devicePixelRatio||1,2.5);const b=stage.getBoundingClientRect();cw=b.width||1;ch=b.height||1;cv.width=cw*dpr;cv.height=ch*dpr;clamp();draw()}
-new ResizeObserver(size).observe(stage);
-function clamp(){if(!W)return;const m=Math.min(cw/W,ch/H);if(fit||v.s<m)v.s=m;if(v.s>4)v.s=4;const c=(p,full,view)=>view>=full?(full-view)/2:Math.max(0,Math.min(full-view,p));v.x=c(v.x,W,cw/v.s);v.y=c(v.y,H,ch/v.s)}
-function draw(){g.setTransform(1,0,0,1,0,0);g.fillStyle='#121729';g.fillRect(0,0,cv.width,cv.height);if(!img)return;const k=v.s*dpr;g.setTransform(k,0,0,k,-v.x*k,-v.y*k);g.drawImage(img,...rect);if(cur[0]>=0){g.beginPath();g.arc(cur[0],cur[1],9/v.s,0,7);g.lineWidth=2.5/v.s;g.strokeStyle='#f4c860';g.stroke()}}
-let viewSent='',viewT=0;
-function sendView(){if(!up)return;let o={s:scr,q:low?35:60};if(document.hidden)o={stop:1};else if(W){const x=Math.max(0,Math.floor(v.x)),y=Math.max(0,Math.floor(v.y)),w=Math.min(W-x,Math.ceil(cw/v.s)+1),h=Math.min(H-y,Math.ceil(ch/v.s)+1);o={...o,x,y,w,h,o:Math.round(Math.min(w*v.s*dpr,low?800:1600))}}else o.o=900;const j=JSON.stringify({view:o});if(j!=viewSent){viewSent=j;rpc.send(j)}}
-setInterval(sendView,120);
-async function onimg(d,p){if(typeof d=='string'){const m=JSON.parse(d);if(m.s==503)return say('الشاشة مقفولة أو ويندوز طالب إذن مسؤول، ومش بتظهر من الموبايل.');if(!m.Screen)return;if(msg.textContent.startsWith('الشاشة مقفولة'))say('');const S=m.Screen.split(',').map(Number);screens=S[2];if(S[0]!=W||S[1]!=H){W=S[0];H=S[1];fit=true;clamp()}if(!mouse||!pt.size)cur=m.Cursor.split(',').map(Number);if(m.s==200)part={n:m.n,got:0,b:[],r:m.Rect.split(',').map(Number)};else draw();return}
- const f=part;if(!f)return;f.b.push(d);f.got+=d.byteLength;if(f.got<f.n)return;part=null;try{const b=await createImageBitmap(new Blob(f.b,{type:'image/jpeg'}));if(img)img.close();img=b;rect=f.r;draw()}catch(e){}if(up&&pc==p)rpc.send('{"ack":1}')}
-// الأوامر بترتيبها، ومكان الماوس الأخير بس هو اللي بيتبعت
-function put(o){if('x' in o){o.x=Math.round(o.x);o.y=Math.round(o.y);o.s=scr;cur=[o.x,o.y];draw()}const l=q[q.length-1];if(l&&o.t=='move'&&l.t=='move')q[q.length-1]=o;else if(l&&o.t=='wheel'&&l.t=='wheel')l.d+=o.d;else q.push(o);flush()}
-async function flush(){if(busy)return;busy=true;while(q.length){const b=q.splice(0,60);try{const r=await post('/input',b);if(!r.ok)say('ويندوز رفض الأمر. غالبًا البرنامج ده شغال كمسؤول.',3000)}catch(e){q=[];say('الأمر ما وصلش للاب.',2500)}}busy=false}
-// اللمس
-const pt=new Map;let g0=null,hold=0,drag=false,moved=false,multi=false,last=null;
-const P=e=>{const b=stage.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}},L=p=>({x:v.x+p.x/v.s,y:v.y+p.y/v.s});
-stage.addEventListener('pointerdown',e=>{if(!W)return;e.preventDefault();document.activeElement.blur();stage.setPointerCapture(e.pointerId);pt.set(e.pointerId,P(e));if(pt.size==1){moved=multi=drag=false;last=g0=P(e);clearTimeout(hold);hold=setTimeout(()=>{if(!moved&&!multi&&pt.size==1){drag='ready';navigator.vibrate&&navigator.vibrate(25)}},450)}else{clearTimeout(hold);multi=true;if(drag===true)put({t:'up'});drag=false;pinch=null}});
-let pinch=null;
-stage.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const p=P(e);pt.set(e.pointerId,p);
- if(pt.size==2){const[a,b]=[...pt.values()],m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch){const l=L(pinch.m);fit=false;v.s*=d/pinch.d;const mn=Math.min(cw/W,ch/H);if(v.s<=mn)fit=true;v.s=Math.max(mn,Math.min(4,v.s));v.x=l.x-m.x/v.s;v.y=l.y-m.y/v.s;clamp();draw()}pinch={m,d:d||1};return}
- if(multi)return;if(!moved&&Math.hypot(p.x-g0.x,p.y-g0.y)<9)return;if(!moved){moved=true;clearTimeout(hold);if(drag=='ready'){drag=true;put({t:'down',...(mouse?{x:cur[0],y:cur[1]}:L(g0))})}}
- const dx=p.x-last.x,dy=p.y-last.y;last=p;
- if(mouse){const k=1.4/Math.max(v.s,.35);put({t:'move',x:Math.max(0,Math.min(W-1,cur[0]+dx*k)),y:Math.max(0,Math.min(H-1,cur[1]+dy*k))});if(!fit){const cx=(cur[0]-v.x)*v.s,cy=(cur[1]-v.y)*v.s;if(cx<40)v.x-=(40-cx)/v.s;if(cx>cw-40)v.x+=(cx-cw+40)/v.s;if(cy<40)v.y-=(40-cy)/v.s;if(cy>ch-40)v.y+=(cy-ch+40)/v.s;clamp()}}
- else if(drag)put({t:'move',...L(p)});else{const d=Math.round(dy*4);if(d)put({t:'wheel',d,...L(g0)})}});
-function end(e){if(!pt.delete(e.pointerId))return;clearTimeout(hold);if(pt.size){pinch=null;return}const at=mouse?{x:cur[0],y:cur[1]}:L(g0);
- if(drag===true)put({t:'up'});else if(e.type=='pointerup'&&!moved&&!multi&&at.x>=0&&at.y>=0&&at.x<W&&at.y<H)put({t:drag=='ready'?'right':'click',...at});drag=false;pinch=null}
-stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);stage.addEventListener('contextmenu',e=>e.preventDefault());
-// الأزرار
-function btns(box,list){$(box).replaceChildren(...list.map(([t,f,c])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;b.onclick=f;return b}))}
-const K=k=>()=>put({t:'key',v:k});
-btns('k1',[['Enter',K('enter')],['مسح',K('back')],['Esc',K('esc')],['Tab',K('tab')],['→',K('right')],['↑',K('up')],['↓',K('down')],['←',K('left')]]);
-btns('k2',[['نسخ',K('ctrl+c')],['لصق',K('ctrl+v')],['تراجع',K('ctrl+z')],['تحديد الكل',K('ctrl+a')],['حفظ',K('ctrl+s')],['تبديل النوافذ',K('alt+tab')],['الديسكتوب',K('win+d')],['ابدأ',K('win')],['تغيير اللغة',K('win+space')],['قفل البرنامج',()=>confirm('تقفل البرنامج المفتوح قدامك؟')&&put({t:'key',v:'alt+f4'})]]);
-btns('md',[['⏮',K('prev')],['⏯',K('play')],['⏭',K('next')],['صوت −',K('voldn')],['صوت +',K('volup')],['كتم',K('mute')]]);
-function send(){const t=$('txt').value;if(t){put({t:'text',v:t});$('txt').value=''}}$('send').onclick=send;$('txt').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();send()}};
-$('clip').onclick=async()=>{try{const t=(await api('/clip')).text;if(t){$('txt').value=t;$('txt').select()}else say('مفيش نص منسوخ على اللاب.',2500)}catch(e){say('اللاب مش بيرد.',2500)}};
-let open='';document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{open=open==b.dataset.o?'':b.dataset.o;$('panel').hidden=!open;$('side').className=open?'':'min';document.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x.dataset.o==open));document.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!=open);if(open)info()});
-$('mode').onclick=()=>{mouse=!mouse;$('mode').innerHTML=mouse?'🖱️<br>ماوس':'👆<br>لمس';$('mode').classList.toggle('on',mouse)};
-$('scr').onclick=()=>{if(screens<2)return say('فيه شاشة واحدة بس.',2000);scr=(Math.max(scr,0)+1)%screens;W=0};$('fit').onclick=()=>{fit=true;clamp();draw()};
-$('ql').onclick=()=>{low=!low;$('ql').textContent='توفير النت: '+(low?'شغال':'مقفول');$('ql').classList.toggle('on',low)};
-// سهران
-const A={};for(const k in ACT)A[k]=ACT[k][1];let sst=null;
-$('q').oninput=()=>{const v=$('q').value.trim(),r=v&&smart(v,sst);$('hint').hidden=!v;$('hint').textContent=r?r.say:'مش فاهم دي. جرّب: «لحد 3 الفجر واطفي».'};
-$('ask').onsubmit=async e=>{e.preventDefault();const r=smart($('q').value.trim(),sst);if(!r)return $('q').oninput();$('q').value='';$('hint').hidden=true;$('q').blur();try{for(const o of r.ops)await post('/sahran',o);say(r.say,2500);info()}catch(x){say('الأمر ده مش نافع دلوقتي.',2500)}};
-async function sah(o){try{await post('/sahran',o);say('تم.',1500);setTimeout(info,300)}catch(e){say('الأمر ما وصلش.',2500)}}
-let apps='';
-async function info(){if(!key||document.hidden)return;let d;try{d=await api('/info')}catch(e){return}const s=d.sahran,t=$('st');sst=s;
- const until=s&&s.until?new Date(s.until).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'}):'';const bat=d.battery<0||d.battery>100?'':`البطارية ${d.battery}%${d.charging?'، على الشاحن':''}.`;
- t.replaceChildren();{const b=document.createElement('b');b.textContent=!s.active?'مفيش سهر شغال':s.ending?'بينهي السهر دلوقتي':until?'سهران لحد '+until:s.mode=='network'?'مستني التحميل يخلص':s.mode=='process'?'مستني '+s.process+' يقفل':'سهران من غير وقت';t.append(b,document.createElement('br'),(s.active?'وبعدها: '+(A[s.action]||s.action)+'. ':'')+bat)}
- const on=true,a=s.active;
- btns('s1',a?[...(until?[['زوّد نص ساعة',()=>sah({cmd:'extend',minutes:30})],['زوّد ساعة',()=>sah({cmd:'extend',minutes:60}),'go'],['نقّص ربع',()=>sah({cmd:'extend',minutes:-15})]]:[])]:on?[['ساعة',()=>sah({cmd:'start',minutes:60})],['ساعتين',()=>sah({cmd:'start',minutes:120}),'go'],['4 ساعات',()=>sah({cmd:'start',minutes:240})],['12 ساعة',()=>sah({cmd:'start',minutes:720})],['من غير وقت',()=>sah({cmd:'open'})]]:[]);
- btns('s2',on?['shutdown','sleep','restart','nothing'].map(x=>[ACT[x].join(' '),()=>sah({cmd:'action',action:x}),s.action==x?'on':'']):[]);
- btns('s3',a?[['أنهِ الآن',()=>confirm('هيبدأ العد التنازلي وبعده: '+(A[s.action]||s.action)+'. بعد كده مش هتوصل للاب من الموبايل. تكمّل؟')&&sah({cmd:'done'})],['إلغاء السهر',()=>confirm('اللاب ممكن ينام بعد الإلغاء وما تقدرش توصله. تلغي؟')&&sah({cmd:'release'})]]:[]);
- const n=JSON.stringify(d.apps);if(n!=apps){apps=n;btns('ap',d.apps.map(x=>[x,async()=>{try{await post('/open',{name:x});say('بفتح '+x,1800)}catch(e){say('ما اتفتحش: '+x,2500)}}]))}}
-setInterval(()=>open&&up&&info(),10000);let wl=null;const awake=async()=>{try{if(!document.hidden&&key)wl=await navigator.wakeLock.request('screen')}catch(e){}};
-document.addEventListener('visibilitychange',()=>{sendView();if(!document.hidden){awake();if(up)info()}});$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
-$('un').onclick=()=>confirm('تفصل الموبايل ده؟ هتحتاج تصور QR جديد علشان ترجع.')&&forget('');
-if(take(location.hash))history.replaceState(0,'',location.pathname);addEventListener('hashchange',()=>{if(take(location.hash)){history.replaceState(0,'',location.pathname);boot()}});
-if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});awake();boot();
-</script></body></html>
+<form id="pair" hidden><img src="icon.png" alt=""><h1>سهران</h1><p>على اللاب: افتح سهران، ادخل «الموبايل»، ودوس «اربط موبايل». صوّر الـQR بكاميرا الموبايل، والصفحة دي هتتربط لوحدها.</p>
+<p>لو نسخت اللينك بدل التصوير، الزقه هنا:</p><input id="pin" class="in" style="flex:none" autocomplete="off" aria-label="لينك الربط"><button class="go">اربط</button><p id="perr" role="alert"></p></form>
+<div id="app" hidden><main><div id="msg" role="status" hidden></div>
+<section id="home"><div id="sky"><canvas id="sk"></canvas><div id="say"><div id="big"></div><div id="sub"></div></div></div><div id="desk">
+<form id="ask"><input id="q" autocomplete="off" placeholder="ساعتين ونص وبعدها نام" aria-label="قول لسهران" enterkeyhint="send"><button>نفّذ</button></form><div id="hint"></div>
+<div id="s0"></div><div class="h" id="h1"></div><div class="row" id="s1"></div><div class="h">وبعدها</div><div id="acts"></div><div id="st"></div></div></section>
+<section id="screen" hidden><div id="stage"><canvas id="cv"></canvas></div><div id="dock"></div><div id="type" hidden><input id="txt" class="in" placeholder="اكتب أو اتكلم، وابعته للاب" autocomplete="off" enterkeyhint="send"><button class="go" id="send">إرسال</button></div><div id="lap" hidden><div id="kb"></div><div id="pad" aria-label="تاتش باد"></div></div></section>
+<section id="apps" class="pg" hidden><h1>البرامج 🚀</h1><div class="row" id="md"></div><div id="ap"></div></section>
+<section id="more" class="pg" hidden><h1>المزيد ⚙️</h1><div id="ml"></div><h1 style="margin-top:26px;font-size:24px">الحركات</h1><p>على الشاشة: لمسة كليك، ولمسة طويلة كليك يمين. لمسة طويلة وبعدها سحب بتسحب. صباع بيعمل سكرول، وصباعين تكبير.</p><p>على التاتش باد: صباع يحرك الماوس، ولمسة كليك، ولمسة بصباعين كليك يمين، وصباعين سكرول. تلات صوابع لفوق كل النوافذ، ولتحت الديسكتوب، ويمين وشمال تبديل البرامج.</p><p>على الكيبورد: دوس Ctrl أو Shift أو Alt مرة ويفضل ماسك لحد الزرار اللي بعده. ⊞ مرتين بيفتح قايمة ابدأ.</p></section></main>
+<nav id="nav"><button data-p="home" class="on"><i>🌙</i>السهر</button><button data-p="screen"><i>💻</i>اللاب</button><button data-p="apps"><i>🚀</i>البرامج</button><button data-p="more"><i>⚙️</i>المزيد</button></nav></div>
+<dialog id="pk"><h2>استنى أنهي برنامج؟</h2><p>«يخلص شغله»: أول ما يهدى 4 دقايق، حتى لو لسه مفتوح.</p><div id="pl"></div><button class="no" id="pc">رجوع</button></dialog>
+<script src="net.js"></script><script src="smart.js"></script><script src="sky.js"></script><script src="kbd.js"></script><script src="app.js"></script></body></html>

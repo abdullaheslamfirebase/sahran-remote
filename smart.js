@@ -24,6 +24,9 @@ function smart(text,st){
   if(h>23||mi>59)return null;const n=new Date,mk=x=>{const d=new Date(n);d.setHours(x,mi,0,0);if(d<=n)d.setDate(d.getDate()+1);return d};let d;
   if(p=='x'||h>12)d=mk(h);else if(/^(ص|صبا|الصبح|الفجر|فجر|am)/.test(p))d=mk(h%12);else if(/^(الضهر|الظهر)/.test(p))d=mk(h==12||h==11?h:h%12+12);else if(p)d=mk(/بالليل|بليل/.test(p)&&(h<6||h==12)?h%12:h%12+12);else{const a=mk(h%12),b=mk(h%12+12);d=a<b?a:b}
   return out('هيسهر لحد '+clockText(d),{cmd:'until',at:String(d.getHours()).padStart(2,'0')+':'+String(mi).padStart(2,'0')})}
+ if(/(كلود|claude|انت تخلص|ما تخلص انت)/.test(s))return out('هيسهر لحد ما Claude يخلص شغله',{cmd:'claude'});
+ const pr=text.match(/لحد\s*ما\s+(?:برنامج\s+)?([A-Za-z][\w .+-]*?)\s+(يقفل|يتقفل|يخلص|ينتهي)/);
+ if(pr){const w=/يخلص|ينتهي/.test(pr[2]);return out('هيسهر لحد ما '+pr[1]+(w?' يخلص شغله':' يقفل'),{cmd:w?'work':'process',process:pr[1]})}
  if(/(تحميل|التنزيل|تنزيل|داونلود|download|يحمل)/.test(s))return out('هيسهر لحد ما التحميل يخلص',{cmd:'network'});
  if(/(من غير وقت|لحد ما اوقف|علي طول|مفتوح|للابد)/.test(s))return out('هيسهر من غير وقت لحد ما توقفه',{cmd:'open'});
  // مدة

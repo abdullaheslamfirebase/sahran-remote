@@ -1,7 +1,7 @@
 // طبقة الاتصال المشتركة بين اللاب والموبايل.
 // السيرفرات دي نقطة تعارف بس: بتعدي عليها رسالة صغيرة مشفرة AES-256 وقت الاتصال، والشاشة والأوامر بتمشي مباشرة بين الجهازين.
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
-const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
+const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
 const TE=new TextEncoder,TD=new TextDecoder;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -30,5 +30,11 @@ class Meet{ // عميل MQTT صغير على أكتر من سيرفر، ولو �
  say(t,b){const m=Meet.pkt(0x30,[...Meet.str(t),...b]);this.ws.forEach(w=>w.send(m));return this.ws.size}
  close(){this.dead=true;this.ws.forEach(w=>w.close())}
 }
+// يبعت عناوين الجهاز أول بأول بدل ما يستنى كلها: الاتصال بيبدأ أسرع
+function trickle(pc,send){const all=[];let part=[],t=0;const go=()=>{t=0;const p=part;part=[];if(p.length)send(p)};pc.addEventListener('icecandidate',e=>{if(!e.candidate||!e.candidate.candidate)return;const c={c:e.candidate.candidate,m:e.candidate.sdpMid,l:e.candidate.sdpMLineIndex};all.push(c);part.push(c);if(!t)t=setTimeout(go,60)});return all}
+class Ice{constructor(pc){this.pc=pc;this.q=[];this.got=new Set;this.ready=false}
+ add(l){for(const x of l||[]){const k=x.c+x.m;if(this.got.has(k))continue;this.got.add(k);if(this.ready)this.put(x);else this.q.push(x)}}
+ put(x){this.pc.addIceCandidate({candidate:x.c,sdpMid:x.m,sdpMLineIndex:x.l}).catch(()=>{})}
+ open(){this.ready=true;this.q.forEach(x=>this.put(x));this.q=[]}}
 // يستنى عناوين الجهاز تتجمع، وبحد أقصى
 function gathered(pc,ms){return new Promise(r=>{if(pc.iceGatheringState=='complete')return r();const t=setTimeout(r,ms);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState=='complete'){clearTimeout(t);r()}})})}
