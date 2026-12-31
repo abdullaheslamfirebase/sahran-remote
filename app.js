@@ -13,9 +13,9 @@ const phoneName=()=>{const m=navigator.userAgent.match(/Android[^;]*;\s*([^;)]+)
 function api(p,b){return new Promise((ok,no)=>{if(!up)return no(Error('off'));const i=++ci,t=setTimeout(()=>{calls.delete(i);no(Error('timeout'))},12000);calls.set(i,m=>{clearTimeout(t);m.s==200?ok(JSON.parse(m.b)):no(Error(m.s))});rpc.send(JSON.stringify({i,p,b}))})}
 const post=(p,b)=>api(p,JSON.stringify(b));
 function drop(){up=false;sentView='';part=null;if(meet){meet.close();meet=null}if(pc){pc.onconnectionstatechange=null;pc.close();pc=null}rpc=null;calls.forEach(f=>f({s:0}));calls.clear();keys.reset()}
-function forget(t){key='';try{delete store.shKey}catch(e){}boot();$('perr').textContent=t}
+function forget(t){if(canBell)navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>s&&s.unsubscribe()).catch(()=>{});key='';try{delete store.shKey}catch(e){}boot();$('perr').textContent=t}
 async function connect(me){while(me==run){if(document.hidden){await zz(300);continue}if(up&&Date.now()-lastIn<7000){await zz(400);continue}
- drop();if(tries>0||!D)say(tries?'بحاول أوصل للاب تاني...':'بتصل باللاب...');const why=await attempt(me);if(me!=run)return;if(!why){tries=0;say('');info();setTimeout(()=>font&&font(),1500);continue}
+ drop();if(tries>0||!D)say(tries?'بحاول أوصل للاب تاني...':'بتصل باللاب...');const why=await attempt(me);if(me!=run)return;if(!why){tries=0;say('');info();if(bellOn())bell().catch(()=>{});setTimeout(()=>font&&font(),1500);continue}
  drop();tries++;if(why!='x')say(why);await zz(Math.min(6000,800*tries))}}
 const BLOCK='الشبكة دي منعت الاتصال المباشر باللاب. جرّب شبكة تانية (واي فاي بدل الداتا، أو العكس).';
 async function attempt(me){const box=await Box.make(key),id=rnd(12);let sent=false,ans=false,res;const done=new Promise(r=>res=r);if(me!=run)return'x';
@@ -34,6 +34,13 @@ setInterval(()=>{if(up&&rpc.readyState=='open')rpc.send('{"ping":1}')},2000);
 const kick=()=>{clearTimeout(netT);netT=setTimeout(()=>{if(key&&!document.hidden){tries=0;up=false}},600)};addEventListener('online',kick);
 const nc=navigator.connection;let nt=nc&&nc.type;if(nc)nc.addEventListener('change',()=>{if(nc.type!=nt){nt=nc.type;kick()}});
 const saving=()=>eco=='on'||(eco=='auto'&&!!nc&&(nc.type=='cellular'||nc.saveData));
+// ---------- إشعار لما السهر يخلص: بيوصل حتى لو التطبيق مقفول ----------
+const canBell='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,bellOn=()=>canBell&&store.shBell=='1'&&Notification.permission=='granted';
+async function bell(hello){const k=(await post('/push',{})).key,m=(await navigator.serviceWorker.ready).pushManager;let s=await m.getSubscription();if(s&&b64(s.options.applicationServerKey)!=k){await s.unsubscribe();s=null}
+ if(!s)s=await m.subscribe({userVisibleOnly:true,applicationServerKey:unb64(k)});if(!(await post('/push',{sub:s.toJSON(),hello:!!hello})).ok)throw Error('sub')}
+async function ring(on){buzz();try{if(!on){keep('shBell','0');await post('/push',{sub:null})}else{if(await Notification.requestPermission()!='granted'){say('الإشعارات مقفولة لسهران من إعدادات الموبايل.',3500);return}if(!up){say('اللاب مش متصل. جرّب لما يتصل.',2500);return}say('بشغّل الإشعارات...');await bell(true);keep('shBell','1');say('تمام. هيوصلك إشعار تجربة دلوقتي.',3000)}}catch(e){if(on)say('الإشعارات ما اشتغلتش. اتأكد إن سهران على اللاب 5.3 أو أحدث.',4000)}finally{showBell();if(page=='more')more()}}
+function showBell(){$('bell').hidden=!canBell||!up||!!store.shBell||Notification.permission=='denied'}
+$('bell').onclick=()=>ring(true);
 function boot(){run++;drop();tries=0;$('pair').hidden=!!key;$('app').hidden=!key;if(key){go(page);connect(run)}}
 function take(s){const m=s.match(/(?:#|^)([\w-]{43})$/);if(!m)return false;key=m[1];keep('shKey',key);return true}
 $('pair').onsubmit=e=>{e.preventDefault();$('perr').textContent='';if(take($('pin').value.trim()))boot();else $('perr').textContent='اللينك ده مش كامل. انسخه تاني من سهران على اللاب.'};
@@ -101,7 +108,7 @@ function headline(){const s=D&&D.sahran;if(!s){$('big').textContent='سهران'
  else{b=hms(Math.max(0,new Date(s.until)-Date.now()));t='لحد '+clockText(new Date(s.until))+'، '+then;w=0}
  $('big').className=w?'w':'';if($('big').textContent!=b)$('big').textContent=b;if($('sub').textContent!=t)$('sub').textContent=t;paintSky(s)}
 let sig='',apps='';
-function show(){const s=D.sahran;headline();const k=JSON.stringify([s.active,s.ending,s.action,!!s.until,up]);if(k!=sig){sig=k;
+function show(){const s=D.sahran;headline();showBell();const k=JSON.stringify([s.active,s.ending,s.action,!!s.until,up]);if(k!=sig){sig=k;
   $('s0').replaceChildren(...(s.active?[el('div',{class:'h'},'السهر ده'),el('div',{class:'row'},...(s.until||s.ending?[B('زوّد ساعة',()=>cmd({cmd:'extend',minutes:60}),'go'),B('زوّد ربع',()=>cmd({cmd:'extend',minutes:15}))]:[]),...(s.until&&!s.ending?[B('نقّص ربع',()=>cmd({cmd:'extend',minutes:-15}))]:[]),B(s.ending?'نفّذ حالًا':'أنهِ الآن',()=>confirm('هيحصل: '+(ACT[s.action]||[,s.action])[1]+'. وبعدها مش هتوصل للاب من الموبايل. تكمّل؟')&&cmd({cmd:s.ending?'now':'done'}),'no'),B('إلغاء السهر',()=>confirm('اللاب ممكن ينام بعد الإلغاء وما تقدرش توصله. تلغي؟')&&cmd({cmd:'release'}),'no'))]:[]));
   $('h1').textContent=s.active?'سهر جديد':'سهّره';$('s1').replaceChildren(...[30,60,120,240,480,720].map(m=>B(durText(m),()=>cmd({cmd:'start',minutes:m}))),B('♾️ من غير وقت',()=>cmd({cmd:'open'})),B('🤖 لحد ما Claude يخلص',()=>cmd({cmd:'claude'})),B('⬇️ لحد ما التحميل يخلص',()=>cmd({cmd:'network'})),B('🪟 لحد ما برنامج يخلص',pick));
   $('acts').replaceChildren(...['shutdown','sleep','restart','nothing'].map(a=>B([el('i',{},ACT[a][0]),ACT[a][1]],()=>cmd({cmd:'action',action:a}),s.action==a?'on':'')))}
@@ -116,6 +123,7 @@ $('md').replaceChildren(...[['⏮','prev'],['⏯','play'],['⏭','next'],['🔉'
 // ---------- المزيد ----------
 function more(){const E={auto:'تلقائي',on:'دايمًا',off:'مقفول'},li=(t,d,b)=>el('div',{class:'li'},el('span',{},t,el('small',{},d)),b);$('ml').replaceChildren(
  li('توفير النت','تلقائي: يوفر على الداتا بس',B(E[eco],()=>{eco=eco=='auto'?'on':eco=='on'?'off':'auto';keep('shEco',eco);asked=null;more()},eco!='off'?'on':'')),
+ li('إشعار لما السهر يخلص',!canBell?(/iPhone|iPad/.test(navigator.userAgent)?'ضيف سهران للشاشة الرئيسية وافتحه من هناك الأول':'المتصفح ده مش بيدعم الإشعارات'):Notification.permission=='denied'?'مقفول من إعدادات الموبايل':'بيوصل حتى لو التطبيق مقفول',canBell?B(bellOn()?'شغال':'مقفول',()=>ring(!bellOn()),bellOn()?'on':''):''),
  li('اهتزاز مع اللمس','',B(vib?'شغال':'مقفول',()=>{vib=!vib;keep('shVib',vib?'1':'0');buzz();more()},vib?'on':'')),
  li('ملء الشاشة','يخفي شريط الموبايل',B('بدّل',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{}))),
  ...(screens>1?[li('الشاشة التانية','اللاب عليه '+screens+' شاشات',B('بدّل',()=>{scr=(Math.max(scr,0)+1)%screens;W=0;asked=null;go('screen')}))]:[]),
@@ -129,4 +137,4 @@ const awake=async()=>{try{if(!document.hidden&&key)await navigator.wakeLock.requ
 document.addEventListener('visibilitychange',()=>{sendView();if(!document.hidden){awake();if(up&&Date.now()-lastIn>4000)up=false;info()}});
 try{if(store.shLast){D=JSON.parse(store.shLast);show()}}catch(e){D=null}
 if(take(location.hash))history.replaceState(0,'',location.pathname);addEventListener('hashchange',()=>{if(take(location.hash)){history.replaceState(0,'',location.pathname);boot()}});
-if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});awake();boot();
+if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});awake();boot();

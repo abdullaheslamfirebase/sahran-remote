@@ -25,7 +25,7 @@ main{flex:1;min-height:0;position:relative}main>section{position:absolute;inset:
 #say{position:absolute;inset:auto 14px 24%;text-align:center;text-shadow:0 2px 22px #0b0e26bb;pointer-events:none}#big{font:600 64px/1.12 ThmD,Msr;font-variant-numeric:tabular-nums}#big.w{font-size:40px}#sub{font-size:15.5px}
 #desk{padding:0 16px 18px;position:relative}#ask{display:flex;gap:8px;background:#fff;color:#171b3a;border-radius:20px;padding:6px;margin:-28px 0 0;box-shadow:0 12px 34px #06081c99;position:relative}#ask input{flex:1;min-width:0;border:0;outline:0;background:none;padding:6px 12px;font-size:16px;user-select:text;-webkit-user-select:text}#ask input::placeholder{color:#7a80a4}#ask button{background:#171b3a;color:#fff}
 #hint{min-height:24px;margin:8px 4px;color:var(--moon)}#hint.bad{color:var(--soft)}
-.h{font:600 18px/1.2 ThmD,Msr;margin:14px 2px 8px}.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 auto;white-space:nowrap;padding:6px 14px}
+#bell{width:100%}.h{font:600 18px/1.2 ThmD,Msr;margin:14px 2px 8px}.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 auto;white-space:nowrap;padding:6px 14px}
 #acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#acts button{padding:8px 2px;font-size:13px;line-height:1.5}#acts i{display:block;font-style:normal;font-size:20px;line-height:1.3}
 #st{color:var(--soft);font-size:13.5px;margin:16px 2px 0;display:flex;flex-wrap:wrap;gap:4px 16px}#st b{color:#fff;font-weight:500}
 /* الشاشة */
@@ -51,7 +51,7 @@ dialog{background:var(--wall);color:var(--star);border:1px solid var(--line);bor
 <p>لو نسخت اللينك بدل التصوير، الزقه هنا:</p><input id="pin" class="in" style="flex:none" autocomplete="off" aria-label="لينك الربط"><button class="go">اربط</button><p id="perr" role="alert"></p></form>
 <div id="app" hidden><main><div id="msg" role="status" hidden></div>
 <section id="home"><div id="sky"><canvas id="sk"></canvas><div id="say"><div id="big"></div><div id="sub"></div></div></div><div id="desk">
-<form id="ask"><input id="q" autocomplete="off" placeholder="ساعتين ونص وبعدها نام" aria-label="قول لسهران" enterkeyhint="send"><button>نفّذ</button></form><div id="hint"></div>
+<form id="ask"><input id="q" autocomplete="off" placeholder="ساعتين ونص وبعدها نام" aria-label="قول لسهران" enterkeyhint="send"><button>نفّذ</button></form><div id="hint"></div><button id="bell" type="button" hidden>🔔 ابعتلي إشعار لما السهر يخلص</button>
 <div id="s0"></div><div class="h" id="h1"></div><div class="row" id="s1"></div><div class="h">وبعدها</div><div id="acts"></div><div id="st"></div></div></section>
 <section id="screen" hidden><div id="stage"><canvas id="cv"></canvas></div><div id="dock"></div><div id="type" hidden><input id="txt" class="in" placeholder="اكتب أو اتكلم، وابعته للاب" autocomplete="off" enterkeyhint="send"><button class="go" id="send">إرسال</button></div><div id="lap" hidden><div id="kb"></div><div id="pad" aria-label="تاتش باد"></div></div></section>
 <section id="apps" class="pg" hidden><h1>البرامج 🚀</h1><div class="row" id="md"></div><div id="ap"></div></section>
