@@ -1,6 +1,6 @@
 const $=i=>document.getElementById(i);let store={};try{store=localStorage}catch(e){}
 const keep=(k,v)=>{try{store[k]=v}catch(e){}},zz=ms=>new Promise(r=>setTimeout(r,ms));
-let key=store.shKey||'',run=0,page='home',D=null,scr=-1,screens=1,W=0,H=0,mouse=false,vib=store.shVib!='0',eco=store.shEco||'auto';
+let key=store.shKey||'',run=0,page='home',D=null,scr=-1,screens=1,W=0,H=0,mouse=store.shMouse!='0',vib=store.shVib!='0',eco=store.shEco||'auto';
 const msg=$('msg');function say(t,ms){msg.textContent=t||'';msg.hidden=!t;clearTimeout(say.h);if(ms)say.h=setTimeout(()=>msg.hidden=true,ms)}
 const buzz=n=>vib&&navigator.vibrate&&navigator.vibrate(n||8);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x=='class'?e.className=a[x]:x.startsWith('on')?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
@@ -51,24 +51,26 @@ function take(s){const m=s.match(/(?:#|^)([\w-]{43})$/);if(!m)return false;key=m
 $('pair').onsubmit=e=>{e.preventDefault();$('perr').textContent='';if(take($('pin').value.trim()))boot();else $('perr').textContent='اللينك ده مش كامل. انسخه تاني من سهران على اللاب.'};
 // ---------- الصورة: بتتبني من الحتت اللي اتغيرت ----------
 const cv=$('cv'),g=cv.getContext('2d',{alpha:false}),stage=$('stage'),v={s:0,x:0,y:0};let fit=true,dpr=1,cw=1,ch=1,buf=null,rect=null,part=null,jobs=Promise.resolve(),cur=[-1,-1],curId='0',curs=new Map,moved=0,sentView='',asked=null,busyT=0,raf=0;
-function size(){const b=stage.getBoundingClientRect();if(!b.width)return;dpr=Math.min(devicePixelRatio||1,2.5);cw=b.width;ch=b.height;cv.width=cw*dpr;cv.height=ch*dpr;clamp();draw()}
+function size(){const b=stage.getBoundingClientRect();if(!b.width)return;dpr=Math.min(devicePixelRatio||1,3);cw=b.width;ch=b.height;cv.width=cw*dpr;cv.height=ch*dpr;clamp();draw()}
 new ResizeObserver(size).observe(stage);
 function clamp(){if(!W)return;const m=Math.min(cw/W,ch/H);if(fit||v.s<m)v.s=m;if(v.s>4)v.s=4;const c=(p,f,w)=>w>=f?(f-w)/2:Math.max(0,Math.min(f-w,p)),k=$('lap').hidden?0:$('lap').offsetHeight,h=(ch-k)/v.s;v.x=c(v.x,W,cw/v.s);if(fit&&k&&h<H)v.y=cur[1]>h*.8?Math.min(H-h,cur[1]-h*.55):0;else v.y=c(v.y,H,k&&h<H?h:ch/v.s)}
 const fit0=()=>{clamp();draw()};
 function draw(){if(!raf)raf=requestAnimationFrame(paint)}
 function paint(){raf=0;g.setTransform(1,0,0,1,0,0);g.fillStyle='#060818';g.fillRect(0,0,cv.width,cv.height);if(!buf)return;const k=v.s*dpr;g.imageSmoothingQuality='high';g.setTransform(k,0,0,k,-v.x*k,-v.y*k);g.drawImage(buf,...rect);
- const c=curs.get(curId);if(!c||cur[0]<0)return;const f=Math.max(v.s,20/c.h)*dpr,px=(cur[0]-v.x)*k,py=(cur[1]-v.y)*k;g.setTransform(1,0,0,1,0,0);g.drawImage(c.img,px-c.x*f,py-c.y*f,c.w*f,c.h*f)}
+ if(cur[0]<0)return;const c=curs.get(curId)||ARROW;const f=Math.max(v.s,20/c.h)*dpr,px=(cur[0]-v.x)*k,py=(cur[1]-v.y)*k;g.setTransform(1,0,0,1,0,0);g.drawImage(c.img,px-c.x*f,py-c.y*f,c.w*f,c.h*f)}
+// سهم احتياطي لحد ما شكل الماوس يوصل من اللاب
+const ARROW=(()=>{const c=document.createElement('canvas');c.width=40;c.height=60;const x=c.getContext('2d');x.scale(2.5,2.5);x.beginPath();[[1,1],[1,18],[5,14.4],[7.8,21],[10.8,19.7],[8,13.4],[13.4,13.4]].forEach(p=>x.lineTo(...p));x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=1.2;x.stroke();return{img:c,x:1,y:1,w:16,h:24}})();
 async function addCursor(m){try{const b=Uint8Array.from(atob(m.png),c=>c.charCodeAt(0));curs.set(m.cur,{img:await createImageBitmap(new Blob([b],{type:'image/png'})),x:m.x,y:m.y,w:m.w,h:m.h});if(curs.size>80)curs.delete(curs.keys().next().value);draw()}catch(e){}}
 // بيطلب حتة أوسع شوية من اللي باين، فالتحريك البسيط ما يستناش اللاب
-function sendView(){if(!up)return;let o;if(document.hidden||page!='screen')o={stop:1};else{o={s:scr,eco:saving()?1:0};if(W){const x0=v.x,y0=v.y,vw=Math.min(W,cw/v.s),vh=Math.min(H,ch/v.s),o1=Math.min(vw*v.s*dpr,saving()?820:1600)/vw;
-  const inside=asked&&asked.s==scr&&asked.e==o.eco&&x0>=asked.x-1&&y0>=asked.y-1&&x0+vw<=asked.x+asked.w+1&&y0+vh<=asked.y+asked.h+1&&o1/asked.r<1.3&&o1/asked.r>.72;
+function sendView(){if(!up)return;let o;if(document.hidden||page!='screen')o={stop:1};else{o={s:scr,eco:saving()?1:0};if(W){const x0=v.x,y0=v.y,vw=Math.min(W,cw/v.s),vh=Math.min(H,ch/v.s),o2=Math.min(vw*v.s*dpr,saving()?1440:2560)/vw,o1=!saving()&&o2>.6?1:Math.min(1,o2);
+  const inside=asked&&asked.s==scr&&asked.e==o.eco&&x0>=asked.x-1&&y0>=asked.y-1&&x0+vw<=asked.x+asked.w+1&&y0+vh<=asked.y+asked.h+1&&o1/asked.r<1.15&&o1/asked.r>.72;
   if(!inside){if(performance.now()-busyT<140&&asked)return;const mx=vw*.14,my=vh*.14,x=Math.max(0,Math.floor(x0-mx)),y=Math.max(0,Math.floor(y0-my)),w=Math.min(W-x,Math.ceil(vw+2*mx)),h=Math.min(H-y,Math.ceil(vh+2*my));asked={s:scr,e:o.eco,x,y,w,h,r:Math.min(1,o1)}}
-  Object.assign(o,{x:asked.x,y:asked.y,w:asked.w,h:asked.h,o:Math.round(Math.min(asked.w*asked.r,1900))})}else o.o=900}
+  Object.assign(o,{x:asked.x,y:asked.y,w:asked.w,h:asked.h,o:Math.round(Math.min(asked.w*asked.r,2560))})}else o.o=1280}
  const j=JSON.stringify({view:o});if(j!=sentView){sentView=j;rpc.send(j)}}
 setInterval(sendView,80);
 const LOCK='الشاشة مقفولة أو ويندوز طالب إذن مسؤول، ومش بتظهر من الموبايل.';
 function onimg(d,p){if(typeof d=='string'){const m=JSON.parse(d);if(m.s==503)return say(LOCK);if(!m.Screen)return;if(msg.textContent==LOCK)say('');const S=m.Screen.split(',').map(Number);screens=S[2];if(S[0]!=W||S[1]!=H){W=S[0];H=S[1];fit=true;asked=null;clamp()}
-  const c=m.Cursor.split(',');if(performance.now()-moved>350)cur=[+c[0],+c[1]];curId=c[2];keys.lang(m.Lang);if(m.s==200)part={n:m.n,got:0,b:[],r:m.Rect.split(',').map(Number),z:m.Size.split(',').map(Number),t:m.Tiles.split(';').filter(Boolean).map(t=>t.split(',').map(Number))};draw();return}
+  const c=m.Cursor.split(',');if(performance.now()-moved>(relay?1800:450))cur=[+c[0],+c[1]];curId=c[2];keys.lang(m.Lang);if(m.s==200)part={n:m.n,got:0,b:[],r:m.Rect.split(',').map(Number),z:m.Size.split(',').map(Number),t:m.Tiles.split(';').filter(Boolean).map(t=>t.split(',').map(Number))};draw();return}
  const f=part;if(!f)return;f.b.push(d);f.got+=d.byteLength;if(f.got<f.n)return;part=null;bytes+=f.n;const all=new Blob(f.b);
  jobs=jobs.then(async()=>{try{let o=0;const im=await Promise.all(f.t.map(t=>{const b=all.slice(o,o+=t[4]);return createImageBitmap(b)}));if(f.z[2]||!buf||buf.width!=f.z[0]||buf.height!=f.z[1]){if(!f.z[2])return;const n=document.createElement('canvas');n.width=f.z[0];n.height=f.z[1];n.getContext('2d',{alpha:false}).drawImage(im[0],0,0);buf=n;rect=f.r}else{const c=buf.getContext('2d',{alpha:false});im.forEach((i,k)=>c.drawImage(i,f.t[k][0],f.t[k][1]))}im.forEach(i=>i.close());draw()}catch(e){}finally{if(up&&pc==p)rpc.send('{"ack":1}')}})}
 let bytes=0;
@@ -83,24 +85,27 @@ let glide=0;function fling(vy,vx,at){cancelAnimationFrame(glide);let last=perfor
 const L=p=>({x:v.x+p.x/v.s,y:v.y+p.y/v.s}),here=()=>({x:cur[0],y:cur[1]});
 // يخلي الماوس دايمًا باين وهو بيتحرك
 function follow(){if(fit){if(!$('lap').hidden)clamp();return}const cx=(cur[0]-v.x)*v.s,cy=(cur[1]-v.y)*v.s,m=46;if(cx<m)v.x-=(m-cx)/v.s;if(cx>cw-m)v.x+=(cx-cw+m)/v.s;if(cy<m)v.y-=(m-cy)/v.s;if(cy>ch-m)v.y+=(cy-ch+m)/v.s;clamp()}
-function nudge(dx,dy,dt){const sp=Math.hypot(dx,dy)/Math.max(6,dt),k=(1.15+Math.min(3.2,sp*2.1))*Math.max(.7,Math.min(1.6,W/1920));put({t:'move',x:cur[0]+dx*k,y:cur[1]+dy*k});follow()}
-function touch(node,pad){const pt=new Map;let g0,t0,hold=0,drag=false,mv=false,most=0,last,lt,vy=0,vx=0,pinch=null,tapT=0,sw=null;const P=e=>{const b=node.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}},mid=()=>{const a=[...pt.values()];return{x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length}},mm=()=>pad||mouse;
+// زي التاتش باد: السحب البطيء دقيق والسريع بيعدّي الشاشة، والسرعة بتتحسب على التكبير
+let fine=[0,0];function nudge(dx,dy,dt){if(cur[0]<0)cur=[W/2,H/2];const sp=Math.hypot(dx,dy)/Math.max(6,dt),k=(.65+Math.min(1.9,sp*1.25))/v.s;if(Math.abs(fine[0]-cur[0])>1||Math.abs(fine[1]-cur[1])>1)fine=[...cur];fine=[Math.max(0,Math.min(W-1,fine[0]+dx*k)),Math.max(0,Math.min(H-1,fine[1]+dy*k))];put({t:'move',x:fine[0],y:fine[1]});follow()}
+function touch(node,pad){const pt=new Map;let g0,t0,hold=0,drag=false,mv=false,most=0,last,lt,vy=0,vx=0,pinch=null,tapT=0,sw=null,two='';const P=e=>{const b=node.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}},mid=()=>{const a=[...pt.values()];return{x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length}},mm=()=>pad||mouse;
  node.addEventListener('pointerdown',e=>{if(!W)return;e.preventDefault();cancelAnimationFrame(glide);if(document.activeElement)document.activeElement.blur();node.setPointerCapture(e.pointerId);pt.set(e.pointerId,P(e));last=mid();lt=performance.now();vy=vx=0;
-  if(pt.size==1){g0=last;t0=lt;mv=false;most=1;drag=false;clearTimeout(hold);if(mm()&&lt-tapT<260)drag='ready';else hold=setTimeout(()=>{if(!mv&&pt.size==1){drag='ready';buzz(22)}},420)}else{most=Math.max(most,pt.size);clearTimeout(hold);if(drag===true)put({t:'up'});drag=false;pinch=null;sw=last}});
+  if(pt.size==1){g0=last;t0=lt;mv=false;most=1;drag=false;clearTimeout(hold);if(mm()&&lt-tapT<260)drag='ready';else hold=setTimeout(()=>{if(!mv&&pt.size==1){drag='ready';buzz(22)}},420)}else{most=Math.max(most,pt.size);clearTimeout(hold);if(drag===true)put({t:'up'});drag=false;pinch=null;sw=last;two=''}});
  node.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;pt.set(e.pointerId,P(e));const m=mid(),n=performance.now(),dx=m.x-last.x,dy=m.y-last.y,dt=n-lt;
-  if(!mv&&Math.hypot(m.x-g0.x,m.y-g0.y)<(pt.size>1?5:7)&&!(pt.size==2&&!pad))return;
+  if(!mv&&Math.hypot(m.x-g0.x,m.y-g0.y)<(pt.size>1||mm()?5:7)&&!(pt.size==2&&!pad))return;if(!mv&&pt.size==1&&mm()){last=m;lt=n;g0=m;mv=true;clearTimeout(hold);if(drag=='ready'){drag=true;put({t:'down',...here()})}return}
   if(pt.size==3){mv=true;if(sw&&Math.hypot(m.x-sw.x,m.y-sw.y)>34){const h=Math.abs(m.x-sw.x)>Math.abs(m.y-sw.y);K(h?'alt+tab':m.y<sw.y?'win+tab':'win+d')();sw=null}last=m;return}
-  if(pt.size==2&&!pad){const[a,b]=[...pt.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch){if(Math.hypot(m.x-pinch.o.x,m.y-pinch.o.y)>6||Math.abs(d-pinch.od)>8)mv=true;if(mv){const l=L(pinch.m);fit=false;v.s*=d/pinch.d;const mn=Math.min(cw/W,ch/H);if(v.s<=mn*1.02)fit=true;v.s=Math.max(mn,Math.min(4,v.s));v.x=l.x-m.x/v.s;v.y=l.y-m.y/v.s;busyT=n;clamp();draw()}pinch={...pinch,m,d:d||1}}else pinch={m,d:d||1,o:m,od:d};last=m;return}
+  // وضع الماوس: صباعين مع بعض سكرول، ولو بعدوا أو قربوا تكبير
+  if(pt.size==2&&mm()&&two!='z'){const[a,b]=[...pt.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(!pinch){pinch={m,d:d||1,o:m,od:d};last=m;return}if(!two){if(Math.abs(d-pinch.od)>22)two='z';else if(Math.hypot(m.x-pinch.o.x,m.y-pinch.o.y)>9)two='s';else return;last=m;lt=n;pinch={...pinch,m,d:d||1};mv=true;return}}
+  if(pt.size==2&&!pad&&two!='s'){const[a,b]=[...pt.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch){if(Math.hypot(m.x-pinch.o.x,m.y-pinch.o.y)>6||Math.abs(d-pinch.od)>8)mv=true;if(mv){const l=L(pinch.m);fit=false;v.s*=d/pinch.d;const mn=Math.min(cw/W,ch/H);if(v.s<=mn*1.02)fit=true;v.s=Math.max(mn,Math.min(4,v.s));v.x=l.x-m.x/v.s;v.y=l.y-m.y/v.s;busyT=n;clamp();draw()}pinch={...pinch,m,d:d||1}}else pinch={m,d:d||1,o:m,od:d};last=m;return}
   if(dt<4)return;last=m;lt=n;
   if(pt.size==2){mv=true;const a=Math.round(dy*4.2),b=Math.round(-dx*4.2);vy=vy*.6+a/dt*.4;vx=vx*.6+b/dt*.4;if(Math.abs(a)>=Math.abs(b)){if(a)put({t:'wheel',d:a,...here()})}else if(b)put({t:'hwheel',d:b,...here()});return}
   if(most>1)return;if(!mv){mv=true;clearTimeout(hold);if(drag=='ready'){drag=true;put({t:'down',...(mm()?here():L(g0))})}}
   if(mm())nudge(dx,dy,dt);else if(drag)put({t:'move',...L(m)});else{const d=Math.round(dy*4.2);vy=vy*.6+d/dt*.4;if(d)put({t:'wheel',d,...L(g0)})}});
  const end=e=>{if(!pt.delete(e.pointerId))return;clearTimeout(hold);if(pt.size){pinch=null;last=mid();return}const n=performance.now(),ok=e.type=='pointerup',at=mm()?here():L(g0),inside=at.x>=0&&at.y>=0&&at.x<W&&at.y<H;
-  if(drag===true)put({t:'up'});else if(ok&&!mv&&inside&&most==1){const r=drag=='ready'&&n-t0>400;put({t:r?'right':'click',...at});buzz();if(!r)tapT=n}else if(ok&&!mv&&most==2&&n-t0<450){put({t:'right',...here()});buzz()}else if(ok&&mv&&n-lt<60&&Math.hypot(vy,vx)>.5&&(most==2&&pad||most==1&&!mm()))fling(vy,most==2?vx:0,at);drag=false;pinch=null};
+  if(drag===true)put({t:'up'});else if(ok&&!mv&&inside&&most==1){const r=drag=='ready'&&n-t0>400;put({t:r?'right':'click',...at});buzz();if(!r)tapT=n}else if(ok&&!mv&&most==2&&n-t0<450){put({t:'right',...here()});buzz()}else if(ok&&mv&&n-lt<60&&Math.hypot(vy,vx)>.5&&(most==2&&(pad||two=='s')||most==1&&!mm()))fling(vy,most==2?vx:0,at);drag=false;pinch=null};
  node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);node.addEventListener('contextmenu',e=>e.preventDefault())}
 touch(stage,false);$('lap').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 // ---------- شاشة اللاب: الأزرار ----------
-function dock(){const lap=!$('lap').hidden,ty=!$('type').hidden;$('dock').replaceChildren(B('🏠 رجوع',()=>go('home')),B('⌨️ كيبورد',()=>{$('lap').hidden=lap;keep('shLap2',lap?'0':'1');fit0();if(lap)put({t:'off'}),keys.reset();dock()},lap?'on':''),B('🖱️ ماوس',()=>{mouse=!mouse;dock();say(mouse?'الشاشة كلها بقت تاتش باد.':'المس المكان نفسه على الشاشة.',1800)},mouse?'on':''),B('🌐 '+'ع/En',K('win+space')),B('✍️ اكتب',()=>{$('type').hidden=ty;dock();if(!ty)$('txt').focus()},ty?'on':''),B('⊞ ابدأ',K('win')),B('🗂️ النوافذ',K('win+tab')),B('🖥️ الديسكتوب',K('win+d')),B('⬅️ السابق',K('alt+left')),B('نسخ',K('ctrl+c')),B('لصق',K('ctrl+v')),B('تراجع',K('ctrl+z')),B('🔍 كاملة',()=>{fit=true;clamp();draw()}),B('✖️ اقفل البرنامج',()=>confirm('تقفل البرنامج المفتوح قدامك؟')&&K('alt+f4')()))}
+function dock(){const lap=!$('lap').hidden,ty=!$('type').hidden;$('dock').replaceChildren(B('🏠 رجوع',()=>go('home')),B('⌨️ كيبورد',()=>{$('lap').hidden=lap;keep('shLap2',lap?'0':'1');fit0();if(lap)put({t:'off'}),keys.reset();dock()},lap?'on':''),B('🖱️ ماوس',()=>{mouse=!mouse;keep('shMouse',mouse?'1':'0');dock();say(mouse?'اسحب صباعك والماوس يتحرك.':'المس المكان نفسه على الشاشة.',1800)},mouse?'on':''),B('🌐 '+'ع/En',K('win+space')),B('✍️ اكتب',()=>{$('type').hidden=ty;dock();if(!ty)$('txt').focus()},ty?'on':''),B('⊞ ابدأ',K('win')),B('🗂️ النوافذ',K('win+tab')),B('🖥️ الديسكتوب',K('win+d')),B('⬅️ السابق',K('alt+left')),B('نسخ',K('ctrl+c')),B('لصق',K('ctrl+v')),B('تراجع',K('ctrl+z')),B('🔍 كاملة',()=>{fit=true;clamp();draw()}),B('✖️ اقفل البرنامج',()=>confirm('تقفل البرنامج المفتوح قدامك؟')&&K('alt+f4')()))}
 $('lap').hidden=store.shLap2!='1';dock();
 function sendText(){const t=$('txt').value;if(t){put({t:'text',v:t});$('txt').value=''}}$('send').onclick=sendText;$('txt').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();sendText()}};
 // ---------- السهر ----------
