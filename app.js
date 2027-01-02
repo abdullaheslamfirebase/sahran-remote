@@ -33,7 +33,7 @@ async function attempt(me){const box=await Box.make(key),id=rnd(12),{name,hw}=aw
  const offer=()=>out({t:'offer',dev,name,hw,sdp:p.localDescription.sdp,c:all});
  meet=new Meet(async(t,b,w)=>{const m=await box.open(b,'p');if(!m||m.id!=id)return;if(m.t=='no'){forget('الربط ده مش صالح. اعمل QR جديد من اللاب.');res('x');return}if(m.t=='ice'){ice.add(m.c);return}if(m.t=='r'){if(!relay||pc!=p||!(m.n>rn))return;rn=m.n;meet.via=w;if(m.h){lastIn=Date.now();onimg(JSON.stringify(m.h),p);if(m.b)onimg(unb64(m.b).buffer,p)}else hear(m.d);return}if(m.t!='answer')return;ice.add(m.c);if(ans)return;ans=true;nonce=m.k||'';meet.via=w;setTimeout(viaMeet,6000);try{await p.setRemoteDescription({type:'answer',sdp:m.sdp});ice.open()}catch(e){res('حصلت مشكلة في الاتصال.')}});
  meet.listen(box.topic+'/p');meet.onlink=()=>setTimeout(()=>{if(!ans)offer()},60);const again=setInterval(()=>{if(!ans)offer()},2500);
- setTimeout(()=>{if(!ans)res(sent?'اللاب مش بيرد. ممكن يكون نايم أو مطفي أو مفيهوش نت، أو سهران مقفول.':'مش قادر أوصل للنت من الموبايل.')},12000);setTimeout(()=>res(BLOCK),26000);
+ setTimeout(()=>{if(!ans)res(sent?'اللاب مش بيرد. ممكن يكون نايم أو مطفي أو مفيهوش نت، أو سهران مقفول. لو مسحت بيانات سهران، صوّر QR جديد.':'مش قادر أوصل للنت من الموبايل.')},12000);setTimeout(()=>res(BLOCK),26000);
  const r=await done;clearInterval(again);if(!r&&meet&&!relay){const m=meet;meet=null;setTimeout(()=>m.close(),1500)}return r}
 setInterval(()=>{if(up&&rpc.readyState=='open')rpc.send('{"ping":1}')},2000);
 const kick=()=>{clearTimeout(netT);netT=setTimeout(()=>{if(key&&!document.hidden){tries=0;up=false}},600)};addEventListener('online',kick);
